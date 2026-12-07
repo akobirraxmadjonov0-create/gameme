@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -30,12 +30,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Dependencies o'rnatish
-        run: npm ci
+        run: npm install
 
-      - name: Loyihani tekshirish va build
+      - name: Loyihani build qilish
         run: npm run build
 
       - name: Build fayllarini saqlash
@@ -44,7 +43,7 @@ jobs:
           path: ./dist
 
   cd:
-    name: CD - GitHub Pages ga joylash
+    name: CD - GitHub Pages
     needs: ci
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
