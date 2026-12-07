@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X / O O'yini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--rose" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="badge-x">X</span>
+          <span class="badge-slash">/</span>
+          <span class="badge-o">O</span>
+        </div>
+        <div>
+          <h1 class="title">X / O O'yini</h1>
+          <p class="subtitle">Klassik mantiqiy o'yin</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="sound-toggle"
+        class="icon-btn"
+        aria-label="Ovozni yoqish yoki o'chirish"
+        aria-pressed="true"
+        title="Ovoz"
+      >
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <section class="controls-panel" aria-label="O'yin sozlamalari">
+      <div class="segmented" role="group" aria-label="O'yin rejimi">
+        <button type="button" class="seg-btn active" data-mode="pvp">2 O'yinchi</button>
+        <button type="button" class="seg-btn" data-mode="ai">Botga qarshi</button>
+      </div>
+
+      <div id="ai-options" class="ai-options hidden">
+        <div class="option-group" role="group" aria-label="Qiyinlik darajasi">
+          <button type="button" class="pill-btn" data-difficulty="easy">Oson</button>
+          <button type="button" class="pill-btn active" data-difficulty="medium">O'rta</button>
+          <button type="button" class="pill-btn" data-difficulty="hard">Qiyin</button>
+        </div>
+
+        <div class="option-group" role="group" aria-label="Belgini tanlash">
+          <button type="button" class="pill-btn active" data-symbol="X">Siz: X</button>
+          <button type="button" class="pill-btn" data-symbol="O">Siz: O</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Hisoblar jadvali">
+      <article class="score-card score-card--x active" id="card-x">
+        <span class="score-label" id="label-x">O'yinchi X</span>
+        <strong class="score-value" id="score-x">0</strong>
+      </article>
+
+      <article class="score-card score-card--draw" id="card-draw">
+        <span class="score-label">Durang</span>
+        <strong class="score-value" id="score-draw">0</strong>
+      </article>
+
+      <article class="score-card score-card--o" id="card-o">
+        <span class="score-label" id="label-o">O'yinchi O</span>
+        <strong class="score-value" id="score-o">0</strong>
+      </article>
+    </section>
+
+    <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+      <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Navbat: X</span>
+    </div>
+
+    <section class="board-stage" aria-label="O'yin maydoni">
+      <div class="board" id="board" role="grid" aria-label="3 ga 3 X va O maydoni">
+        <button type="button" class="cell" data-index="0" aria-label="1-qator, 1-ustun"></button>
+        <button type="button" class="cell" data-index="1" aria-label="1-qator, 2-ustun"></button>
+        <button type="button" class="cell" data-index="2" aria-label="1-qator, 3-ustun"></button>
+        <button type="button" class="cell" data-index="3" aria-label="2-qator, 1-ustun"></button>
+        <button type="button" class="cell" data-index="4" aria-label="2-qator, 2-ustun"></button>
+        <button type="button" class="cell" data-index="5" aria-label="2-qator, 3-ustun"></button>
+        <button type="button" class="cell" data-index="6" aria-label="3-qator, 1-ustun"></button>
+        <button type="button" class="cell" data-index="7" aria-label="3-qator, 2-ustun"></button>
+        <button type="button" class="cell" data-index="8" aria-label="3-qator, 3-ustun"></button>
+
+        <svg class="win-line-svg" id="win-line-svg" aria-hidden="true">
+          <line class="win-line" id="win-line" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" id="restart-btn" class="action-btn action-btn--primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        Yangi raund
+      </button>
+      <button type="button" id="reset-score-btn" class="action-btn action-btn--ghost">
+        Hisobni tozalash
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
